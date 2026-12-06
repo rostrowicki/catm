@@ -1,0 +1,114 @@
+---
+title: CATM sample
+tags: [demo, markdown]
+---
+
+CATM Element Sample
+
+Plain paragraph with bold, italic, both, strike,
+inline code, a link (https://example.com/docs) and
+a bare URL https://example.com/path. Wikilink:
+Topic Label. Image: [image: diagram]. Hard break
+here
+second line after break.
+
+  Headings
+
+    Third level
+
+      Fourth level
+
+        Fifth level
+
+== [F] 1. Findings ===============================
+
+* Finding one
+* Finding two with a long line that must wrap when
+  the terminal is narrow enough to need it, to
+  prove hanging indents.
+  - Nested bullet
+    + Deeper bullet
+1. First ordered
+2. Second ordered
+[ ] Open task
+[x] Done task
+
+== [?] Open Questions ============================
+
+| Plain quote line one continues here
+|
+| | nested quote
+
+| [i] NOTE Custom title
+| Note body text.
+
+| [!] WARNING
+| Careful with this.
+
+| [+] TIP
+| A tip.
+
+| [!] IMPORTANT
+| Important.
+
+| [x] CAUTION
+| Dangerous.
+
+| [!UNKNOWN] Stays a plain quote.
+
+== [!] Risks and Mitigations =====================
+
++-----------------+--------+---------------------+
+| Risk            | Impact |          Mitigation |
++-----------------+--------+---------------------+
+| Parser gaps     |  Low   |        Golden tests |
+| 日本語 wide     | Medium |  Width-aware layout |
+| text            |        |                  🚀 |
++-----------------+--------+---------------------+
+
+== [x] Decision ==================================
+
+Use C++17 with no third-party dependencies.
+
+== [P] Implementation Plan =======================
+
+// comment
+public class UserService : IService
+{
+    public async Task<string> GetAsync(int id) => $"user {id}"; /* block */
+}
+
+{ "name": "catm", "count": 3, "ok": true, "none": null }
+
+SELECT Id, Name FROM Users WHERE Active = 1 -- active only
+
+# config
+key: value
+list:
+  - item: 1
+
+Get-ChildItem -Path $env:TEMP | Where-Object { $_.Length -gt 10 } # big files
+
+if [ -f "$FILE" ]; then echo "found $FILE"; fi
+
+const x: number = 42; // answer
+
+#include <vector>
+int main() { return 0; }
+
+@@ -1,2 +1,2 @@
+-old
++new
+
+Unknown language stays plain
+
+--------------------------------------------------
+
+== Out of Scope ==================================
+
+* Interactive pager
+* Dimmed body text
+
+  Next section
+
+Back to normal.
