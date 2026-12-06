@@ -4,7 +4,7 @@
 
 ## Option A - Use the release package
 
-1. Take `dist\catm-0.1.0-win-x64.zip` (or build it, see below).
+1. Download `catm-0.1.0-win-x64.zip` from the [Releases page](https://github.com/rostrowicki/catm/releases) (or build it, see below).
 2. Extract it to a permanent folder and add that folder to your user `PATH`:
 
 ```powershell
