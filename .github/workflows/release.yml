@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Verify tag matches CMake version
+        shell: pwsh
+        run: |
+          $m = Select-String -Path CMakeLists.txt -Pattern 'project\(catm VERSION ([0-9.]+)'
+          $version = $m.Matches[0].Groups[1].Value
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match CMake version $version"
+          }
+          "VERSION=$version" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+      - name: Configure
+        run: cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=cl
+      - name: Build
+        run: cmake --build build-release
+      - name: Test
+        run: ctest --test-dir build-release --output-on-failure
+      - name: Package
+        shell: pwsh
+        run: |
+          $zip = "dist/catm-$env:VERSION-win-x64.zip"
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Compress-Archive -Path build-release/catm.exe, README.md, LICENSE -DestinationPath $zip
+          "ASSET=$zip" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME $env:ASSET --title $env:GITHUB_REF_NAME --generate-notes
